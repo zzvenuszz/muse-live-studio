@@ -102,3 +102,7 @@ Xem [.env.example](.env.example). Quan trọng nhất: `MLS_BIND_HOST`, `MLS_W`/
 - Video avatar nguồn của muse.ai hiện khoảng 448×768, nên quay khung lớn hơn 720×1280 không làm avatar nét hơn; khi dựng có thể phóng lên 1080×1920.
 - Tọa độ bấm menu Extensions / Element POP-OUT trong `src/record-avatar.js` được hiệu chuẩn cho khung 720×1280; đổi khổ khung thì chỉnh qua `MLS_EXT_MENU_X/Y`, `MLS_POPOUT_ITEM_X/Y`, `MLS_PICK_X/Y`.
 - Không commit `profile/`, `control-state.json`, file quay/chụp trong `output/` hay extension của bên thứ ba — đã có trong `.gitignore`.
+
+## Giấy phép
+
+Muse Live Studio là phần mềm tự do, phát hành theo [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-or-later): bạn được dùng, sửa và phân phối, kể cả thương mại, với điều kiện bản phái sinh cũng phải công khai mã nguồn theo cùng giấy phép — kể cả khi chỉ cung cấp qua mạng. Không có bảo hành.

@@ -1,1 +1,25 @@
-{"dependencies":{"playwright-core":"^1.65.1"},"description":"Virtual browser studio on a VPS: remote take-over, avatar call pop-out and 60 FPS screen recording of muse.ai","engines":{"node":">=20"},"name":"muse-live-studio","private":true,"scripts":{"browser":"node src/browser.js","check":"node src/check.js","cleanup":"node src/cleanup.js","record":"./scripts/record.sh","record-avatar":"node src/record-avatar.js","server":"node src/server.js","start":"./scripts/start.sh"},"version":"1.0.0"}
+{
+  "dependencies": {
+    "playwright-core": "^1.65.1"
+  },
+  "description": "Virtual browser studio on a VPS: remote take-over, avatar call pop-out and 60 FPS screen recording of muse.ai",
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "muse-live-studio",
+  "scripts": {
+    "browser": "node src/browser.js",
+    "check": "node src/check.js",
+    "cleanup": "node src/cleanup.js",
+    "record": "./scripts/record.sh",
+    "record-avatar": "node src/record-avatar.js",
+    "server": "node src/server.js",
+    "start": "./scripts/start.sh"
+  },
+  "version": "1.0.0",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zzvenuszz/muse-live-studio.git"
+  }
+}
