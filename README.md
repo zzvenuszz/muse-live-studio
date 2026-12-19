@@ -102,7 +102,7 @@ Xem [.env.example](.env.example). Quan trọng nhất: `MLS_BIND_HOST`, `MLS_W`/
 
 Notebook [colab/muse-live-studio-colab-test.ipynb](colab/muse-live-studio-colab-test.ipynb) kiểm chứng phần lõi trên Colab (runtime CPU, không cần GPU, không đăng nhập Muse): cài gói, clone repo, khởi động Xvfb + PulseAudio ảo + Chromium, quay trang kiểm tra 30 giây ở 60 FPS kèm tiếng rồi đo FPS thật và mức tiếng. Mở trực tiếp: https://colab.research.google.com/github/zzvenuszz/muse-live-studio/blob/main/colab/muse-live-studio-colab-test.ipynb
 
-Notebook tự gắn Google Drive, khôi phục profile Chromium (cookie/phiên đăng nhập) từ `MyDrive/muse-live-studio/profile.tar.gz` nếu có và lưu lại sau khi quay, nên các lần chạy sau không phải đăng nhập lại. File profile chứa phiên đăng nhập, coi như mật khẩu: chỉ để trong Drive riêng, không chia sẻ, không push GitHub.
+Chạy riêng ô 2b gắn Google Drive và cấp quyền trước, rồi mới Run all (gắn Drive ngay trong Run all thường thất bại không hiện popup). Notebook khôi phục profile Chromium (cookie/phiên đăng nhập) từ `MyDrive/muse-live-studio/profile.tar.gz` nếu có và lưu lại sau khi quay, nên các lần chạy sau không phải đăng nhập lại. File profile chứa phiên đăng nhập, coi như mật khẩu: chỉ để trong Drive riêng, không chia sẻ, không push GitHub.
 
 Colab chỉ hợp để thử nghiệm ngắn: phiên tạm thời, mất profile/file khi ngắt runtime, trang điều khiển không mở được từ ngoài nếu không có tunnel. Chạy lâu dài vẫn nên dùng VPS.
 
