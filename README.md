@@ -41,6 +41,7 @@ Chi tiết: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ```bash
 sudo apt install ffmpeg xvfb x11vnc websockify novnc pulseaudio
+chmod +x scripts/*.sh scripts/*.py
 npm install
 npx playwright-core install chromium   # hoặc đặt CHROMIUM_PATH tới Chromium có sẵn
 ```
