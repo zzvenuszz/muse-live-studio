@@ -97,6 +97,12 @@ node src/end-call.js
 
 Xem [.env.example](.env.example). Quan trọng nhất: `MLS_BIND_HOST`, `MLS_W`/`MLS_H`, `MLS_CHAT_PATTERN`, `MLS_MESSAGE`/`MLS_MESSAGE_FILE`, `CHROMIUM_PATH`.
 
+## Chạy thử trên Google Colab
+
+Notebook [colab/muse-live-studio-colab-test.ipynb](colab/muse-live-studio-colab-test.ipynb) kiểm chứng phần lõi trên Colab (runtime CPU, không cần GPU, không đăng nhập Muse): cài gói, clone repo, khởi động Xvfb + PulseAudio ảo + Chromium, quay trang kiểm tra 30 giây ở 60 FPS kèm tiếng rồi đo FPS thật và mức tiếng. Mở trực tiếp: https://colab.research.google.com/github/zzvenuszz/muse-live-studio/blob/main/colab/muse-live-studio-colab-test.ipynb
+
+Colab chỉ hợp để thử nghiệm ngắn: phiên tạm thời, mất profile/file khi ngắt runtime, trang điều khiển không mở được từ ngoài nếu không có tunnel. Chạy lâu dài vẫn nên dùng VPS.
+
 ## Ghi chú
 
 - Video avatar nguồn của muse.ai hiện khoảng 448×768, nên quay khung lớn hơn 720×1280 không làm avatar nét hơn; khi dựng có thể phóng lên 1080×1920.
