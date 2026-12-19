@@ -1,0 +1,18 @@
+# Signed-in browser profile and runtime state - never commit
+profile/
+control-state.json
+.env
+
+# Recordings, screenshots and logs
+output/*
+!output/.gitkeep
+*.mp4
+*.png
+*.jpg
+*.log
+
+# Third-party unpacked extensions (bring your own copies)
+extensions/*
+!extensions/.gitkeep
+
+node_modules/

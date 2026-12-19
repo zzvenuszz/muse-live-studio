@@ -1,0 +1,20 @@
+# Muse Live Studio - systemd user service example
+# Install: cp systemd/muse-live-studio.service.example ~/.config/systemd/user/muse-live-studio.service
+#          systemctl --user daemon-reload && systemctl --user enable --now muse-live-studio
+# Adjust WorkingDirectory and MLS_BIND_HOST (private network IP only, never public).
+[Unit]
+Description=Muse Live Studio virtual browser
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/muse-live-studio
+Environment=MLS_BIND_HOST=127.0.0.1
+Environment=MLS_W=720
+Environment=MLS_H=1280
+ExecStart=%h/muse-live-studio/scripts/start.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
