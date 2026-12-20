@@ -41,7 +41,7 @@ function capNhat(){
 }
 async function ketNoi(){
   try{ owner=(await api('GET')).owner; }catch(e){ $('trangthai').textContent='🔴 Lỗi kết nối, tải lại trang'; return; }
-  rfb=new RFB($('manhinh'), `ws://${location.host}/websockify`);
+  rfb=new RFB($('manhinh'), `${location.protocol==='https:'?'wss':'ws'}://${location.host}/websockify`);
   rfb.scaleViewport=true; rfb.clipViewport=false; rfb.resizeSession=false;
   rfb.qualityLevel=7; rfb.compressionLevel=2; rfb.showDotCursor=true;
   rfb.addEventListener('connect',capNhat);
