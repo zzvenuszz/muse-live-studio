@@ -1,7 +1,7 @@
 #!/bin/bash
 # Record the virtual screen + system audio: scripts/record.sh <seconds> <file.mp4>
 # 60 FPS, cursor hidden (-draw_mouse 0), H.264 (libx264) + AAC 128k.
-set -u
+set -eu
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 SECONDS_TO_RECORD="${1:-30}"
