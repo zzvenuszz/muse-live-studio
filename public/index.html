@@ -35,8 +35,8 @@ async function api(method,body){
 function capNhat(){
   const user = owner==='user';
   $('trangthai').textContent = user ? '🟠 Bạn đang điều khiển' : '🟢 Agent đang điều khiển — bạn đang xem';
-  $('camquyen').style.display = user?'none':'';
-  $('tralai').style.display = user?'':'none';
+  $('camquyen').style.display = user?'none':'block';
+  $('tralai').style.display = user?'block':'none';
   if(rfb) rfb.viewOnly = !user;
 }
 async function ketNoi(){
