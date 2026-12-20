@@ -104,6 +104,8 @@ Notebook [colab/muse-live-studio-colab-test.ipynb](colab/muse-live-studio-colab-
 
 Chạy riêng ô 2b gắn Google Drive và cấp quyền trước, rồi mới Run all (gắn Drive ngay trong Run all thường thất bại không hiện popup). Notebook khôi phục profile Chromium (cookie/phiên đăng nhập) từ `MyDrive/muse-live-studio/profile.tar.gz` nếu có và lưu lại sau khi quay, nên các lần chạy sau không phải đăng nhập lại. File profile chứa phiên đăng nhập, coi như mật khẩu: chỉ để trong Drive riêng, không chia sẻ, không push GitHub.
 
+Ô 3b trong notebook là tùy chọn mở trang take over trong tailnet riêng qua Tailscale Serve (mặc định tắt): tạo auth key reusable + ephemeral + pre-approved trong Tailscale admin, lưu vào Colab Secrets tên `TS_AUTHKEY`, bật MagicDNS + HTTPS Certificates, đặt `ENABLE_TAILSCALE = True`. Serve cho địa chỉ HTTPS `.ts.net` chỉ trong tailnet, không public; auth key không ghi vào notebook/repo.
+
 Colab chỉ hợp để thử nghiệm ngắn: phiên tạm thời, mất profile/file khi ngắt runtime, trang điều khiển không mở được từ ngoài nếu không có tunnel. Chạy lâu dài vẫn nên dùng VPS.
 
 ## Ghi chú
