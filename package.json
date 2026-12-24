@@ -14,7 +14,9 @@
     "record": "./scripts/record.sh",
     "record-avatar": "node src/record-avatar.js",
     "server": "node src/server.js",
-    "start": "./scripts/start.sh"
+    "start": "node src/manager.js",
+    "manager": "node src/manager.js",
+    "start:session": "./scripts/start.sh"
   },
   "version": "1.0.0",
   "license": "AGPL-3.0-or-later",

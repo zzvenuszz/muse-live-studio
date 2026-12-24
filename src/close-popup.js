@@ -1,6 +1,6 @@
 const { chromium } = require("playwright-core");
 (async () => {
-  const browser = await chromium.connectOverCDP("http://127.0.0.1:9222");
+  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${process.env.MLS_CDP_PORT || 9222}`);
   const ctx = browser.contexts()[0];
   for (const p of ctx.pages()) {
     if (p.url() === "about:blank") { console.log("dong", await p.title().catch(() => "?")); await p.close().catch(e => console.log(e.message)); }

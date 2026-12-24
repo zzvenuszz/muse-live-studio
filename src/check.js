@@ -1,7 +1,7 @@
 // Kiem tra trang + service worker extension + nut tren muse.ai
 const { chromium } = require("playwright-core");
 (async () => {
-  const browser = await chromium.connectOverCDP("http://127.0.0.1:9222");
+  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${process.env.MLS_CDP_PORT || 9222}`);
   const ctx = browser.contexts()[0];
   console.log("PAGES:");
   for (const p of ctx.pages()) console.log(" -", p.url(), "|", await p.title().catch(() => "?"));

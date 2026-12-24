@@ -16,3 +16,6 @@ extensions/*
 !extensions/.gitkeep
 
 node_modules/
+
+sessions.json
+instances/

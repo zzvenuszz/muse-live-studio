@@ -21,7 +21,7 @@ const log = (...a) => console.log(new Date().toISOString(), ...a);
   // Chuyen quyen dieu khien ve agent truoc khi quay
   fs.writeFileSync(path.join(ROOT, "control-state.json"),
     JSON.stringify({ owner: "agent", since: new Date().toISOString() }));
-  const browser = await chromium.connectOverCDP("http://127.0.0.1:9222");
+  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${process.env.MLS_CDP_PORT || 9222}`);
   const ctx = browser.contexts()[0];
   let page = ctx.pages().find(p => p.url().includes("muse.ai"));
   if (!page) throw new Error("khong thay tab muse.ai");

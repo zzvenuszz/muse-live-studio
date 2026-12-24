@@ -1,6 +1,6 @@
 const { chromium } = require("playwright-core");
 (async () => {
-  const b = await chromium.connectOverCDP("http://127.0.0.1:9222");
+  const b = await chromium.connectOverCDP(`http://127.0.0.1:${process.env.MLS_CDP_PORT || 9222}`);
   const p = b.contexts()[0].pages().find(x => x.url().includes("muse.ai"));
   const info = await p.evaluate(() => ({
     win: [innerWidth, innerHeight], dpr: devicePixelRatio,

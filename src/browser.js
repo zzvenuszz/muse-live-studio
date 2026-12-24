@@ -11,9 +11,10 @@ const PROFILE_DIR = process.env.MLS_PROFILE_DIR || path.join(ROOT, "profile");
 const START_URL = process.env.MLS_START_URL || "https://muse.ai/";
 fs.mkdirSync(PROFILE_DIR, { recursive: true });
 
-// Optional unpacked extensions: every sub-directory of extensions/ is loaded.
+// Every unpacked extension in this session extensions/ directory is loaded
+// (install the full set each session needs; VPN extensions stay off until used).
 // (Bring your own copies, e.g. Element POP-OUT; nothing third-party is bundled.)
-const extRoot = path.join(ROOT, "extensions");
+const extRoot = process.env.MLS_EXTENSIONS_DIR || path.join(process.env.MLS_INSTANCE_DIR || ROOT, "extensions");
 const extensions = fs.existsSync(extRoot)
   ? fs.readdirSync(extRoot, { withFileTypes: true })
       .filter(d => d.isDirectory())

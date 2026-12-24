@@ -7,19 +7,20 @@
 // can reach it can see and control the signed-in browser.
 const http = require("http"), fs = require("fs"), net = require("net"), path = require("path");
 const ROOT = path.join(__dirname, "..");
-const STATE = path.join(ROOT, "control-state.json");
+const STATE = process.env.MLS_STATE_FILE || path.join(process.env.MLS_INSTANCE_DIR || ROOT, "control-state.json");
 const BIND_HOST = process.env.MLS_BIND_HOST || "127.0.0.1";
 const PORT = +(process.env.MLS_PORT || 6080);
 const WEBSOCKIFY_PORT = +(process.env.MLS_WEBSOCKIFY_PORT || 6081);
 const NOVNC_DIR = process.env.NOVNC_DIR || "/usr/share/novnc";
 const readState = () => { try { return JSON.parse(fs.readFileSync(STATE, "utf8")); } catch { return { owner: "agent", since: null }; } };
 const writeState = s => fs.writeFileSync(STATE, JSON.stringify(s));
+fs.mkdirSync(path.dirname(STATE), { recursive: true });
 if (!fs.existsSync(STATE)) writeState({ owner: "agent", since: new Date().toISOString() });
 
 const server = http.createServer((req, res) => {
   if (req.url === "/" || req.url === "/index.html") {
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-    return res.end(fs.readFileSync(path.join(ROOT, "public", "index.html")));
+    return res.end(fs.readFileSync(path.join(ROOT, "public", "index.html"), "utf8").replaceAll("__MLS_SESSION_NAME__", process.env.MLS_SESSION_NAME || "main"));
   }
   if (req.url.startsWith("/core/") || req.url.startsWith("/vendor/")) {
     const f = path.join(NOVNC_DIR, req.url.split("?")[0]);

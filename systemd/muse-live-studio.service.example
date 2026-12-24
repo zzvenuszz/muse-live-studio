@@ -1,20 +1,22 @@
-# Muse Live Studio - systemd user service example
+# One Muse Live Studio app managing many isolated sessions.
 # Install: cp systemd/muse-live-studio.service.example ~/.config/systemd/user/muse-live-studio.service
+#          cp config/sessions.example.json sessions.json  # then adjust
 #          systemctl --user daemon-reload && systemctl --user enable --now muse-live-studio
 # Adjust WorkingDirectory and MLS_BIND_HOST (private network IP only, never public).
 [Unit]
-Description=Muse Live Studio virtual browser
+Description=Muse Live Studio (one app, many sessions)
 After=network-online.target
 
 [Service]
 Type=simple
 WorkingDirectory=%h/muse-live-studio
 Environment=MLS_BIND_HOST=127.0.0.1
-Environment=MLS_W=720
-Environment=MLS_H=1280
-ExecStart=%h/muse-live-studio/scripts/start.sh
+Environment=MLS_MANAGER_PORT=6079
+Environment=MLS_SESSIONS_FILE=%h/muse-live-studio/sessions.json
+ExecStart=/usr/bin/node %h/muse-live-studio/src/manager.js
 Restart=on-failure
 RestartSec=5
+KillMode=control-group
 
 [Install]
 WantedBy=default.target

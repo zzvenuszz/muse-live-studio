@@ -1,7 +1,7 @@
 // Buoc A: bam Call tren muse.ai, cho ket noi, chup + liet ke DOM cuoc goi
 const { chromium } = require("playwright-core");
 (async () => {
-  const browser = await chromium.connectOverCDP("http://127.0.0.1:9222");
+  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${process.env.MLS_CDP_PORT || 9222}`);
   const ctx = browser.contexts()[0];
   const page = ctx.pages().find(p => p.url().includes("muse.ai"));
   if (!page) throw new Error("khong thay tab muse.ai");

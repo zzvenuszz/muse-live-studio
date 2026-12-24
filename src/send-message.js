@@ -5,7 +5,7 @@ const MSG = process.env.MLS_MESSAGE
   || process.argv.slice(2).join(" ");
 if (!MSG) { console.error("Set MLS_MESSAGE, MLS_MESSAGE_FILE, or pass the message as arguments."); process.exit(2); }
 (async () => {
-  const browser = await chromium.connectOverCDP("http://127.0.0.1:9222");
+  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${process.env.MLS_CDP_PORT || 9222}`);
   const ctx = browser.contexts()[0];
   const page = ctx.pages().find(p => p.url().includes("muse.ai"));
   const ta = page.locator('textarea[placeholder="Message"]').first();

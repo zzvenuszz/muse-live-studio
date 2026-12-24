@@ -1,0 +1,26 @@
+{
+  "sessions": [
+    {
+      "name": "main",
+      "label": "Main",
+      "instanceDir": ".",
+      "display": ":97",
+      "controlPort": 6080,
+      "websockifyPort": 6081,
+      "vncPort": 5907,
+      "cdpPort": 9222,
+      "audio": { "speakerSink": "loaao", "micSink": "micphat", "micSource": "microao", "setDefault": true }
+    },
+    {
+      "name": "second",
+      "label": "Second",
+      "instanceDir": "instances/second",
+      "display": ":96",
+      "controlPort": 6083,
+      "websockifyPort": 6082,
+      "vncPort": 5908,
+      "cdpPort": 9223,
+      "audio": { "speakerSink": "loa-quay-second", "micSink": "micphat-quay-second", "micSource": "micro-quay-second", "setDefault": false }
+    }
+  ]
+}

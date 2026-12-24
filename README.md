@@ -117,3 +117,16 @@ Colab chỉ hợp để thử nghiệm ngắn: phiên tạm thời, mất profil
 ## Giấy phép
 
 Muse Live Studio là phần mềm tự do, phát hành theo [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-or-later): bạn được dùng, sửa và phân phối, kể cả thương mại, với điều kiện bản phái sinh cũng phải công khai mã nguồn theo cùng giấy phép — kể cả khi chỉ cung cấp qua mạng. Không có bảo hành.
+
+## Một app, nhiều session độc lập
+
+Một tiến trình quản lý duy nhất (`node src/manager.js`, `npm start`) đọc registry `sessions.json` (mẫu: `config/sessions.example.json`) và quản lý nhiều session trình duyệt ảo. Mỗi session có thư mục instance/profile, display Xvfb, cổng điều khiển/websockify/VNC/CDP, loa/micro PulseAudio và thư mục `extensions/` riêng; cài đầy đủ extension session đó cần (ví dụ Element POP-OUT và extension VPN — cài sẵn, không tự bật VPN). Session phụ không đổi loa/micro mặc định của hệ thống.
+
+- Danh sách session: `http://<MLS_BIND_HOST>:6079/`
+- Link xem/take over riêng theo route: `http://<MLS_BIND_HOST>:6079/s/<session>/`
+- Link trực tiếp tương thích cũ vẫn giữ theo `controlPort` từng session (mẫu: session chính `:6080`, session thứ hai `:6083`).
+- Trạng thái: `GET /api/sessions`; điều khiển từng session: `POST /api/sessions/<session>/start|stop|restart`. Start/stop/restart một session không đụng session khác: tiến trình Node mang dấu `--mls-session=<name>`, lệnh dọn tiến trình cũ chỉ khớp đúng display/cổng/session đó.
+- Helper CDP đọc `MLS_CDP_PORT` của session đang thao tác (mặc định 9222).
+- Chạy một session trực tiếp như trước: `./scripts/start.sh` (mặc định giữ nguyên session chính 6080).
+
+Chuyển đổi từ nhiều service riêng sang manager cần một lần restart có kế hoạch để manager nhận quyền quản lý tiến trình; profile/đăng nhập giữ nguyên vì `instanceDir`/`profileDir` trỏ đúng thư mục cũ. Không restart khi đang quay/gọi.

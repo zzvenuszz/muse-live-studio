@@ -1,4 +1,4 @@
-// Agent dieu khien trinh duyet ao qua CDP localhost:9222
+// Agent dieu khien trinh duyet ao qua CDP localhost (MLS_CDP_PORT, default 9222)
 // Dung: node src/control.js trangthai | chup <file.png> | mo <url> | bam <chu tren nut> | go <noi dung>
 const { chromium } = require("playwright-core");
 (async () => {
@@ -12,7 +12,7 @@ const { chromium } = require("playwright-core");
       process.exit(2);
     }
   } catch (e) { if (e.code !== "ENOENT") throw e; }
-  const browser = await chromium.connectOverCDP("http://127.0.0.1:9222");
+  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${process.env.MLS_CDP_PORT || 9222}`);
   const ctx = browser.contexts()[0];
   const page = ctx.pages().find(p => !p.url().startsWith("devtools")) || ctx.pages()[0];
   if (cmd === "trangthai") {

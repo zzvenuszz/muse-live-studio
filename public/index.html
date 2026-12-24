@@ -24,11 +24,11 @@ input{padding:13px;border-radius:10px;border:1px solid #456;font-size:17px}
 <div id="manhinh"></div>
 <input id="banphim" autocapitalize="off" autocomplete="off">
 <script type="module">
-import RFB from '/core/rfb.js';
+import RFB from './core/rfb.js';
 const $=id=>document.getElementById(id);
 let rfb=null, owner='agent';
 async function api(method,body){
-  const r=await fetch('/api/state',{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  const r=await fetch('api/state',{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
   if(!r.ok) throw new Error('loi API');
   return r.json();
 }
@@ -41,7 +41,7 @@ function capNhat(){
 }
 async function ketNoi(){
   try{ owner=(await api('GET')).owner; }catch(e){ $('trangthai').textContent='🔴 Lỗi kết nối, tải lại trang'; return; }
-  rfb=new RFB($('manhinh'), `${location.protocol==='https:'?'wss':'ws'}://${location.host}/websockify`);
+  rfb=new RFB($('manhinh'), `${location.protocol==='https:'?'wss':'ws'}://${location.host}${location.pathname.replace(/\/?$/,'/')}websockify`);
   rfb.scaleViewport=true; rfb.clipViewport=false; rfb.resizeSession=false;
   rfb.qualityLevel=7; rfb.compressionLevel=2; rfb.showDotCursor=true;
   rfb.addEventListener('connect',capNhat);

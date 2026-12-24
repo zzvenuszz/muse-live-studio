@@ -1,7 +1,7 @@
 // Don dep sau quay: ngat cuoc goi, dong cua so tach/tab phu, giu 1 tab muse.ai dang nhap.
 const { chromium } = require("playwright-core");
 (async () => {
-  const browser = await chromium.connectOverCDP("http://127.0.0.1:9222");
+  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${process.env.MLS_CDP_PORT || 9222}`);
   const ctx = browser.contexts()[0];
   let pages = ctx.pages();
   // 1. Bam End call neu dang trong cuoc goi

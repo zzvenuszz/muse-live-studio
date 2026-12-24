@@ -38,3 +38,7 @@ Nội dung cần đọc được gửi bằng `evaluate` (setter value + input e
 - Cổng điều khiển **không có mật khẩu**: chỉ bind localhost hoặc IP mạng riêng (Tailscale/VPN) qua `MLS_BIND_HOST`, không mở public.
 - CDP, x11vnc, websockify chỉ nghe localhost.
 - `profile/` chứa phiên đăng nhập: không commit, không chia sẻ. `.gitignore` đã chặn sẵn cùng `control-state.json`, `output/`, `extensions/` của bên thứ ba.
+
+## Một app, nhiều session
+
+`src/manager.js` là app duy nhất; `src/session-config.js` đọc registry `sessions.json`, kiểm chứng không trùng tên session, display, profile/instance, mọi cổng và tên thiết bị âm thanh. Manager spawn `scripts/start.sh` cho từng session với biến môi trường riêng, theo dõi tiến trình theo process group, phục vụ danh sách session, route take over `/s/<session>/`, API trạng thái và start/stop/restart từng session. Mỗi session vẫn có cổng điều khiển trực tiếp riêng để tương thích link cũ (ví dụ 6080 và 6083). x11vnc chạy `-listen 127.0.0.1 -no6 -noipv6` để không phát sinh socket IPv6 `[::]:5900`. Mọi extension unpacked trong `<instanceDir>/extensions/` được nạp khi Chromium khởi động; extension VPN chỉ cài sẵn, không tự bật.
